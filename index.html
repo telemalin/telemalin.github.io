@@ -17,9 +17,12 @@ header{background:#2D56C8;color:#fff;padding:22px max(4vw,16px) 30px}
 .in{max-width:1180px;margin:0 auto}
 .logo{font-family:Fredoka;font-weight:600;font-size:30px;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
 .logo b{color:#EE8A2B;font-weight:600}
-.tag{font-size:13px;font-weight:800;letter-spacing:.02em;opacity:.85;margin-left:2px}
-h1{font-size:clamp(32px,5vw,50px);margin:18px 0 6px;max-width:16em}
-.lead{max-width:36em;margin:0 0 18px;font-size:18px;opacity:.95}
+.brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{font-size:13px;font-weight:800;letter-spacing:.02em;opacity:.85;line-height:1}
+h1{font-size:clamp(28px,4.2vw,48px);margin:18px 0 8px}
+h1 span{display:block}
+.lead{margin:0 0 18px;font-size:18px;opacity:.95}
+@media(min-width:900px){h1 span,.lead{white-space:nowrap}}
 .search{display:flex;align-items:center;gap:10px;background:#fff;color:#1F2E5C;border-radius:99px;padding:6px 8px 6px 20px;max-width:620px;box-shadow:0 8px 0 #1d3e9e}
 .search input{flex:1;border:0;outline:0;font:800 18px Nunito,sans-serif;color:#1F2E5C;background:none;min-height:46px}
 .search svg{flex:none}
@@ -35,19 +38,19 @@ main{padding:30px max(4vw,16px) 50px}
 .chips .count{margin-left:auto}
 .show{margin-bottom:34px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
-.tv{display:block;text-decoration:none;color:#1F2E5C;position:relative;padding-top:26px}
+.tv{display:flex;flex-direction:column;text-decoration:none;color:#1F2E5C;position:relative;padding-top:26px}
 .tv:before,.tv:after{content:"";position:absolute;top:2px;width:4px;height:30px;border-radius:4px;background:#F4C542}
 .tv:before{left:44%;transform:rotate(-28deg)}.tv:after{left:54%;transform:rotate(28deg);background:#EE8A2B}
-.box{background:#2D56C8;border-radius:22px;padding:12px;box-shadow:0 7px 0 #1d3e9e;transition:transform .15s}
+.box{flex:1;display:flex;flex-direction:column;background:#2D56C8;border-radius:22px;padding:12px;box-shadow:0 7px 0 #1d3e9e;transition:transform .15s}
 .thumb{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#DCE6F8}
 .player{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 7px 0 #1d3e9e}
 .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .yt{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;font-weight:800;font-size:15px}
 .yt a{color:var(--cob)}
-.scr{background:#F7EFE2;border-radius:14px;padding:10px 10px 14px;min-height:150px;display:flex;flex-direction:column;gap:8px}
+.scr{background:#F7EFE2;border-radius:14px;padding:10px 10px 14px;flex:1;display:flex;flex-direction:column;gap:8px}
 .scr small{font-weight:800;font-size:13px;color:#C25A0C}
-.scr h3{font-size:22px;color:#1F2E5C}
-.scr p{margin:0;font-size:14px;line-height:1.4;color:#4a5578;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.scr h3{font-size:22px;line-height:1.15;color:#1F2E5C;min-height:2.3em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.scr p{margin:0;font-size:14px;line-height:1.4;color:#4a5578;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:4.2em}
 .knobs{display:flex;justify-content:space-between;align-items:center;padding:8px 4px 0;color:#fff;font-weight:800;font-size:14px}
 .knobs i{width:14px;height:14px;border-radius:50%;background:#F4C542;display:inline-block;margin-left:6px}
 .tv:hover .box,.tv:focus-visible .box{transform:translateY(-4px)}
@@ -177,7 +180,7 @@ function list(){
  document.getElementById('cnt').textContent=r.length+(r.length>1?' épisodes':' épisode');
 }
 function home(){
- top.innerHTML=`${logo}<span class="tag"> · Le rituel après-dessin animé</span><h1>Ton enfant vient de regarder un épisode ? Parlez-en ensemble.</h1><p class="lead">Cherche l'épisode, regarde-le, puis pose les questions. 10 minutes, sans rien préparer.</p><form class="search" id="sf" role="search"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="#2D56C8" stroke-width="3"/><path d="m15 15 6 6" stroke="#2D56C8" stroke-width="3" stroke-linecap="round"/></svg><input id="sq" type="search" placeholder="Cherche : T'choupi, cabane, Noël…" aria-label="Chercher un épisode" autocomplete="off"><button type="button" id="clr">Effacer</button></form>`;
+ top.innerHTML=`<div class="brand">${logo}<span class="tag">· Le rituel après-dessin animé</span></div><h1><span>Ton enfant vient de regarder un épisode ?</span><span>Parlez-en ensemble.</span></h1><p class="lead">Cherche l'épisode, regarde-le, puis pose les questions. 10 minutes, sans rien préparer.</p><form class="search" id="sf" role="search"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="#2D56C8" stroke-width="3"/><path d="m15 15 6 6" stroke="#2D56C8" stroke-width="3" stroke-linecap="round"/></svg><input id="sq" type="search" placeholder="Cherche : T'choupi, cabane, Noël…" aria-label="Chercher un épisode" autocomplete="off"><button type="button" id="clr">Effacer</button></form>`;
  view.innerHTML=`<div class="chips" role="group" aria-label="Choisir un dessin animé"><button type="button" class="chip" data-s="">Tous</button>${SHOWS.map(s=>`<button type="button" class="chip" data-s="${esc(s)}">${esc(s)}</button>`).join('')}<span class="count" id="cnt"></span></div><div id="res"></div>`;
  view.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{sh=c.dataset.s;list()}));
  const i=document.getElementById('sq');i.value=q;
