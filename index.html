@@ -23,7 +23,7 @@ header{background:#2D56C8;color:#fff;padding:22px max(4vw,16px) 30px}
 .tag{font-family:Fredoka,Nunito,sans-serif;font-size:22px;font-weight:600;opacity:.9;line-height:1}
 h1{font-size:clamp(28px,4.2vw,48px);margin:18px 0 8px}
 h1 span{display:block}
-.lead{margin:0 0 18px;font-size:18px;opacity:.95}
+.lead{margin:0 0 18px;font-size:18px;opacity:.95}.lead span{display:block}
 @media(min-width:900px){h1 span,.lead{white-space:nowrap}.lead{display:inline-block}}
 .search{display:flex;align-items:center;gap:10px;background:#fff;color:#1F2E5C;border-radius:99px;padding:6px 8px 6px 20px;max-width:620px;box-shadow:0 8px 0 #1d3e9e}
 .search input{flex:1;border:0;outline:0;font:800 18px Nunito,sans-serif;color:#1F2E5C;background:none;min-height:46px}
@@ -194,7 +194,7 @@ function list(){
 function fitLead(){const s=document.querySelector('h1 span'),l=document.querySelector('.lead');if(!s||!l)return;l.style.fontSize='';if(innerWidth<900)return;const r=document.createRange();r.selectNodeContents(s);const w=r.getBoundingClientRect().width;const lw=l.getBoundingClientRect().width;if(lw>0)l.style.fontSize=(parseFloat(getComputedStyle(l).fontSize)*w/lw).toFixed(2)+'px'}
 addEventListener('resize',fitLead);document.fonts&&document.fonts.ready.then(fitLead);
 function home(){
- top.innerHTML=`<div class="brand">${logo}<span class="tag">· Le rituel après-dessin animé</span></div><h1><span>Ton enfant vient de regarder un épisode ?</span><span>Parlez-en ensemble.</span></h1><p class="lead">Cherche l'épisode, regarde-le, puis pose les questions. 10 minutes, sans rien préparer.</p><form class="search" id="sf" role="search"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="#2D56C8" stroke-width="3"/><path d="m15 15 6 6" stroke="#2D56C8" stroke-width="3" stroke-linecap="round"/></svg><input id="sq" type="search" placeholder="Cherche : T'choupi, cabane, Noël…" aria-label="Chercher un épisode" autocomplete="off"><button type="button" id="clr">Effacer</button></form>`;
+ top.innerHTML=`<div class="brand">${logo}<span class="tag">· Le rituel après-dessin animé</span></div><h1><span>Ton enfant vient de regarder un épisode ?</span><span>Parlez-en ensemble.</span></h1><p class="lead"><span>Mets un épisode à ton enfant, puis pose‑lui les questions de la fiche.</span><span>Pas besoin de le voir : tout est résumé, rien à préparer. Entre dans son univers !</span></p><form class="search" id="sf" role="search"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="#2D56C8" stroke-width="3"/><path d="m15 15 6 6" stroke="#2D56C8" stroke-width="3" stroke-linecap="round"/></svg><input id="sq" type="search" placeholder="Cherche : T'choupi, cabane, Noël…" aria-label="Chercher un épisode" autocomplete="off"><button type="button" id="clr">Effacer</button></form>`;
  view.innerHTML=`<div class="chips" role="group" aria-label="Choisir un dessin animé"><button type="button" class="chip" data-s="">Tous</button>${SHOWS.map(s=>`<button type="button" class="chip" data-s="${esc(s)}">${esc(s)}</button>`).join('')}<span class="count" id="cnt"></span></div><div id="res"></div>`;
  view.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{sh=c.dataset.s;list()}));
  fitLead();
